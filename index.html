@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Design</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f0f0f;
+    color: white;
+}
+
+header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 25px;
+    background: #0f0f0f;
+    border-bottom: 1px solid #282828;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 23px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    background: red;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    width: 45%;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    background: #121212;
+    border: 1px solid #444;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 10px 20px;
+    background: #272727;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+}
+
+.menu-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.profile {
+    background: #673ab7;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.sidebar {
+    position: fixed;
+    top: 65px;
+    bottom: 0;
+    width: 220px;
+    background: #0f0f0f;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.sidebar button {
+    width: 100%;
+    display: block;
+    padding: 14px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #272727;
+}
+
+.sidebar hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 15px 0;
+}
+
+.sidebar h3 {
+    padding: 12px;
+    font-size: 16px;
+}
+
+main {
+    margin-left: 220px;
+    padding: 25px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.categories button {
+    background: #272727;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.categories button.active {
+    background: white;
+    color: black;
+}
+
+.banner {
+    min-height: 300px;
+    border-radius: 15px;
+    background: linear-gradient(
+        120deg, #8b0000, #260000, #171717
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 35px;
+    margin-bottom: 30px;
+}
+
+.banner h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+
+.banner p {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.watch-btn {
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.section-title {
+    margin-bottom: 22px;
+    font-size: 24px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px;
+}
+
+.video-card {
+    cursor: pointer;
+    min-width: 0;
+}
+
+.thumbnail {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #222;
+}
+
+.thumbnail img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.video-card:hover img {
+    transform: scale(1.04);
+}
+
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ff0000;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.video-card:hover .play-icon {
+    opacity: 1;
+}
+
+.video-info {
+    display: flex;
+    gap: 12px;
+    padding-top: 12px;
+}
+
+.channel-icon {
+    width: 38px;
+    height: 38px;
+    background: #333;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.video-details h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.video-details p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.video-link {
+    display: block;
+    background: transparent;
+    border: none;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+}
+
+.save-btn {
+    margin: 10px 0 0 50px;
+    background: #272727;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+dialog {
+    width: min(900px, 94vw);
+    margin: auto;
+    background: #181818;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,0.85);
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    background: #333;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: none;
+    border-radius: 10px;
+}
+
+.external-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #ff7777;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    margin-top: 50px;
+    padding: 25px;
+    border-top: 1px solid #333;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+body.sidebar-hidden .sidebar {
+    display: none;
+}
+
+body.sidebar-hidden main {
+    margin-left: 0;
+}
+
+@media (max-width: 1000px) {
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+        z-index: 90;
+    }
+
+    body.mobile-menu .sidebar {
+        display: block;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    header {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .search-box {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .search-box input {
+        padding: 10px;
+    }
+
+    .search-box button {
+        padding: 10px;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .banner {
+        min-height: 250px;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="menu-btn" onclick="toggleMenu()"
+        aria-label="Toggle menu">☰</button>
+
+    <div class="logo">
+        <span class="logo-icon">▶</span>
+        YouTube
+    </div>
+
+    <div class="search-box">
+        <input type="search" id="search"
+            placeholder="Search videos"
+            aria-label="Search videos">
+        <button onclick="renderVideos()"
+            aria-label="Search">⌕</button>
+    </div>
+
+    <div class="profile">U</div>
+</header>
+
+<aside class="sidebar">
+    <button onclick="filterVideos('All')">⌂ &nbsp; Home</button>
+    <button onclick="filterVideos('Trending')">🔥 &nbsp; Trending</button>
+    <button onclick="filterVideos('Music')">♫ &nbsp; Music</button>
+    <button onclick="filterVideos('Gaming')">🎮 &nbsp; Gaming</button>
+
+    <hr>
+
+    <h3>You</h3>
+
+    <button onclick="filterVideos('History')">↺ &nbsp; History</button>
+    <button onclick="filterVideos('Watch Later')">◷ &nbsp; Watch Later</button>
+
+    <hr>
+
+    <h3>Explore</h3>
+
+    <button onclick="filterVideos('Technology')">💻 &nbsp; Technology</button>
+    <button onclick="filterVideos('Coding')">⌨ &nbsp; Coding</button>
+    <button onclick="filterVideos('Education')">📚 &nbsp; Education</button>
+</aside>
+
+<main>
+
+    <div class="categories" id="categories"></div>
+
+    <section class="banner">
+        <h1>Discover Something New</h1>
+        <p>Explore videos, learn new skills and enjoy your favourite content.</p>
+        <button class="watch-btn"
+            onclick="playVideo(0)">▶ Watch Featured Video</button>
+    </section>
+
+    <h2 class="section-title" id="sectionTitle">
+        Recommended Videos
+    </h2>
+
+    <div class="video-grid" id="videoGrid"></div>
+
+    <footer>
+        © 2026 YouTube Design — Student Project
+        <br>
+        Built using HTML, CSS and JavaScript.
+        <br>
+        Unofficial educational project. Not affiliated with YouTube.
+    </footer>
+
+</main>
+
+<dialog id="player">
+    <div class="player-header">
+        <h3 id="playerTitle"></h3>
+        <button class="close-btn"
+            onclick="closeVideo()">✕</button>
+    </div>
+
+    <iframe id="videoFrame"
+        title="Video player"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+    <a id="externalLink"
+        class="external-link"
+        target="_blank"
+        rel="noopener">
+        Watch on YouTube ↗
+    </a>
+</dialog>
+
+<script>
+
+const videos = [
+    {
+        id: "aircAruvnKk",
+        title: "Neural Networks Explained",
+        channel: "3Blue1Brown",
+        category: "Technology"
+    },
+    {
+        id: "PkZNo7MFNFg",
+        title: "JavaScript Full Course for Beginners",
+        channel: "freeCodeCamp.org",
+        category: "Coding"
+    },
+    {
+        id: "rfscVS0vtbw",
+        title: "Learn Python - Full Course",
+        channel: "freeCodeCamp.org",
+        category: "Coding"
+    },
+    {
+        id: "dQw4w9WgXcQ",
+        title: "Never Gonna Give You Up",
+        channel: "Rick Astley",
+        category: "Music"
+    },
+    {
+        id: "UB1O30fR-EE",
+        title: "HTML Crash Course",
+        channel: "Traversy Media",
+        category: "Education"
+    },
+    {
+        id: "8jPQjjsBbIc",
+        title: "The Art of Game Design",
+        channel: "TEDx Talks",
+        category: "Gaming"
+    }
+];
+
+const categories = [
+    "All", "Trending", "Technology",
+    "Coding", "Music", "Gaming", "Education"
+];
+
+let selectedCategory = "All";
+
+function readStorage(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+}
+
+let history = readStorage("videoHistory");
+let saved = readStorage("watchLater");
+
+function renderCategories() {
+    document.getElementById("categories").innerHTML =
+        categories.map(category => `
+            <button
+                class="${category === selectedCategory ? 'active' : ''}"
+                onclick="filterVideos('${category}')">
+                ${category}
+            </button>
+        `).join("");
+}
+
+function renderVideos() {
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    const filtered = videos.filter(video => {
+
+        let matchesCategory =
+            selectedCategory === "All" ||
+            selectedCategory === "Trending" ||
+            video.category === selectedCategory;
+
+        if (selectedCategory === "History") {
+            matchesCategory = history.includes(video.id);
+        }
+
+        if (selectedCategory === "Watch Later") {
+            matchesCategory = saved.includes(video.id);
+        }
+
+        const matchesSearch =
+            (video.title + " " + video.channel + " " + video.category)
+            .toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    const grid = document.getElementById("videoGrid");
+
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p>No videos found.</p>";
+        return;
+    }
+
+    grid.innerHTML = filtered.map(video => {
+
+        const index = videos.indexOf(video);
+
+        return `
+        <article class="video-card">
+
+            <button class="video-link"
+                onclick="playVideo(${index})">
+
+                <div class="thumbnail">
+                    <img
+                        src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg"
+                        alt="${video.title}"
+                        loading="lazy">
+                    <span class="play-icon">▶</span>
+                </div>
+
+                <div class="video-info">
+                    <div class="channel-icon">
+                        ${video.channel.charAt(0)}
+                    </div>
+
+                    <div class="video-details">
+                        <h3>${video.title}</h3>
+                        <p>${video.channel}</p>
+                        <p>${video.category}</p>
+                    </div>
+                </div>
+
+            </button>
+
+            <button class="save-btn"
+                onclick="saveVideo(${index})">
+                ${saved.includes(video.id)
+                    ? "✓ Saved"
+                    : "+ Watch Later"}
+            </button>
+
+        </article>
+        `;
+    }).join("");
+}
+
+function filterVideos(category) {
+    selectedCategory = category;
+
+    document.getElementById("sectionTitle").textContent =
+        category === "All" ? "Recommended Videos" : category;
+
+    renderCategories();
+    renderVideos();
+
+    document.body.classList.remove("mobile-menu");
+}
+
+function playVideo(index) {
+    const video = videos[index];
+
+    if (!history.includes(video.id)) {
+        history.push(video.id);
+        saveStorage("videoHistory", history);
+    }
+
+    document.getElementById("playerTitle").textContent =
+        video.title;
+
+    document.getElementById("videoFrame").src =
+        "https://www.youtube-nocookie.com/embed/" +
+        video.id + "?autoplay=1";
+
+    document.getElementById("externalLink").href =
+        "https://www.youtube.com/watch?v=" + video.id;
+
+    document.getElementById("player").showModal();
+}
+
+function closeVideo() {
+    document.getElementById("player").close();
+}
+
+document.getElementById("player")
+    .addEventListener("close", () => {
+        document.getElementById("videoFrame").src = "about:blank";
+        renderVideos();
+    });
+
+function saveVideo(index) {
+    const id = videos[index].id;
+
+    if (saved.includes(id)) {
+        saved = saved.filter(item => item !== id);
+    } else {
+        saved.push(id);
+    }
+
+    saveStorage("watchLater", saved);
+    renderVideos();
+}
+
+function toggleMenu() {
+    if (window.innerWidth <= 700) {
+        document.body.classList.toggle("mobile-menu");
+    } else {
+        document.body.classList.toggle("sidebar-hidden");
+    }
+}
+
+document.getElementById("search")
+    .addEventListener("input", renderVideos);
+
+renderCategories();
+renderVideos();
+
+</script>
+
+</body>
+</html>
